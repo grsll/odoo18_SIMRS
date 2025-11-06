@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+
+access_model_cdn_tess_rm_odoo_users,Access Model CDN TESS RM BASE For Odoo Users,model_cdn_tess_rm,base.group_user,1,0,1,0
+access_model_cdn_tess_rm_users,Access Model CDN TESS RM BASE For Users,model_cdn_tess_rm,cdn_erm_base.group_users_erm,1,1,1,0
+access_model_cdn_tess_rm_technical,Access Model CDN TESS RM BASE For Technical,model_cdn_tess_rm,cdn_erm_base.group_technical_erm,1,1,1,1
