@@ -9,6 +9,7 @@ class TessRm(models.Model):
     _inherit        = [
         'mail.thread', 
         'mail.activity.mixin',
+        'cdn.erm.mixin'
         ]
     rm_base_id      = fields.Many2one(comodel_name='cdn.erm.base', string='RM', required=True, ondelete='cascade')
 
