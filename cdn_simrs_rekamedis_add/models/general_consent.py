@@ -57,3 +57,18 @@ class PersetujuanUmum(models.Model):
     # === TANDA TANGAN ===
     ttd_petugas_rumah_sakit = fields.Binary(string='Tanda Tangan Petugas Rumah Sakit')
     ttd_penanda_tangan = fields.Binary(string='Tanda Tangan Penanda Tangan')
+
+    # Status tracking
+    state = fields.Selection([
+        ('draft', 'Draft'),
+        ('signed', 'Ditandatangani'),
+        ('cancelled', 'Dibatalkan')
+    ], string='Status', default='draft', tracking=True)
+
+    # Computed fields
+    display_name = fields.Char(compute='_compute_display_name', store=True)
+
+    @api.depends('nama_penanda_tangan', 'nama_pasien')
+    def _compute_display_name(self):
+        for rec in self:
+            rec.display_name = f"{rec.nama_penanda_tangan or ''} - {rec.nama_pasien or ''}"

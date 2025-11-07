@@ -9,3 +9,7 @@ access_model_cdn_tess_rm_technical,Access Model CDN TESS RM BASE For Technical,m
 access_model_cdn_persetujuan_umum_odoo_users,Access Model CDN cdn.persetujuan.umum For Odoo Users,model_cdn_persetujuan_umum,base.group_user,1,0,1,0
 access_model_cdn_persetujuan_umum_users,Access Model CDN cdn.persetujuan.umum For Users,model_cdn_persetujuan_umum,cdn_erm_base.group_users_erm,1,1,1,0
 access_model_cdn_persetujuan_umum_technical,Access Model CDN cdn.persetujuan.umum For Technical,model_cdn_persetujuan_umum,cdn_erm_base.group_technical_erm,1,1,1,1
+
+access_model_cdn_rekonsiliasi_obat_transfer_odoo_users,Access Model CDN Rekonsiliasi Obat Transfer For Odoo Users,model_cdn_rekonsiliasi_obat_transfer,base.group_user,1,0,1,0
+access_model_cdn_rekonsiliasi_obat_transfer_users,Access Model CDN Rekonsiliasi Obat Transfer For Users,model_cdn_rekonsiliasi_obat_transfer,cdn_erm_base.group_users_erm,1,1,1,0
+access_model_cdn_rekonsiliasi_obat_transfer_technical,Access Model CDN Rekonsiliasi Obat Transfer For Technical,model_cdn_rekonsiliasi_obat_transfer,cdn_erm_base.group_technical_erm,1,1,1,1

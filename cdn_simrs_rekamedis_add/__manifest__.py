@@ -38,6 +38,7 @@
         'security/ir.model.access.csv',
         'views/tess_rm.xml',
         'views/general_consent_views.xml',
+        'views/rekonsiliasi_obat_transfer_views.xml',
 
     ],
     # only loaded in demonstration mode

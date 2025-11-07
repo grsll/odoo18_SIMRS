@@ -1,5 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Action Window -->
+    <record id="action_persetujuan_umum" model="ir.actions.act_window">
+        <field name="name">Persetujuan Umum</field>
+        <field name="res_model">cdn.persetujuan.umum</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Buat persetujuan umum baru
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Structure -->
+    <menuitem id="menu_simrs_rekamedis_root"
+              name="Rekam Medis"
+              sequence="10"/>
+
+    <menuitem id="menu_simrs_rekamedis_forms"
+              name="Form Rekam Medis"
+              parent="menu_simrs_rekamedis_root"
+              sequence="10"/>
+
+    <menuitem id="menu_persetujuan_umum"
+              name="Persetujuan Umum"
+              parent="menu_simrs_rekamedis_forms"
+              action="action_persetujuan_umum"
+              sequence="10"/>
+
     <!-- 1. DAFTARKAN DI CDN.ERM.DAFTAR (WAJIB!) -->
     <data noupdate="1">
         <record id="rm_persetujuan_umum" model="cdn.erm.daftar">
@@ -75,5 +103,20 @@
                 </xpath>
             </field>
         </record>
+
+        <!-- List View -->
+        <record id="view_persetujuan_umum_list" model="ir.ui.view">
+            <field name="name">cdn.persetujuan.umum.list</field>
+            <field name="model">cdn.persetujuan.umum</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="nama_penanda_tangan"/>
+                    <field name="nama_pasien"/>
+                    <field name="hubungan_dengan_pasien"/>
+                    <field name="create_date"/>
+                </list>
+            </field>
+        </record>
+
     </data>
 </odoo>
