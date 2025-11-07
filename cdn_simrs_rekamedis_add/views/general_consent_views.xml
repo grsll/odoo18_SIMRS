@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. DAFTARKAN DI CDN.ERM.DAFTAR (WAJIB!) -->
+    <data noupdate="1">
+        <record id="rm_persetujuan_umum" model="cdn.erm.daftar">
+            <field name="name">Persetujuan Umum / General Consent</field>
+            <field name="no_rekam_medis">7</field> <!-- sesuaikan nomor -->
+            <field name="model_rm_id" ref="model_cdn_persetujuan_umum"/>
+        </record>
+    </data>
+
+    <!-- 2. INHERIT VIEW DARI CDN.ERM.BASE -->
+    <data>
+        <record id="view_persetujuan_umum_form" model="ir.ui.view">
+            <field name="name">cdn.persetujuan.umum.form</field>
+            <field name="model">cdn.persetujuan.umum</field>
+            <field name="inherit_id" ref="cdn_erm_base.view_form_erm_base"/>
+            <field name="mode">primary</field>
+            <field name="arch" type="xml">
+
+                <!-- Ganti judul form -->
+                <separator name="form_title_rm" position="attributes">
+                    <attribute name="string">PERSETUJUAN UMUM / GENERAL CONSENT</attribute>
+                </separator>
+
+                <!-- Tambahkan field di dalam dynamic_field -->
+                <xpath expr="//group[@name='dynamic_field']" position="inside">
+
+                    <group string="DATA PENANDA TANGAN">
+                        <div class="o_form_label">
+                            Saya yang bertandatangan dibawah ini,
+                        </div>
+                        <group>
+                            <group>
+                                <field name="nama_penanda_tangan"/>
+                                <field name="jenis_kelamin_penanda_tangan"/>
+                                <field name="tanggal_lahir_penanda_tangan"/>
+                                <field name="umur_penanda_tangan"/>
+                            </group>
+                            <group>
+                                <field name="alamat_penanda_tangan" widget="textarea" nolabel="1" placeholder="Alamat"/>
+                                <field name="no_telepon_penanda_tangan"/>
+                            </group>
+                        </group>
+                    </group>
+
+                    <group string="PERSETUJUAN TERHADAP">
+                        <div class="o_form_label">
+                            Dengan ini sesungguhnya menyatakan persetujuan terhadap diri Saya/Istri/Suami-Anak/Ayah/Ibu saya, yaitu :
+                        </div>
+                        <group>
+                            <group>
+                                <field name="nama_pasien"/>
+                                <field name="jenis_kelamin_pasien"/>
+                                <field name="tanggal_lahir_pasien"/>
+                                <field name="umur_pasien"/>
+                            </group>
+                            <group>
+                                <field name="no_telepon_pasien"/>
+                                <field name="no_rm_pasien"/>
+                                <field name="hubungan_dengan_pasien"/>
+                            </group>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page name="tanda_tangan_page" string="TANDA TANGAN">
+                            <group col="2">
+                                <field name="ttd_petugas_rumah_sakit" widget="image" options="{'preview_image': True}" string="Tanda Tangan Petugas Rumah Sakit"/>
+                                <field name="ttd_penanda_tangan" widget="image" options="{'preview_image': True}" string="Tanda Tangan Penanda Tangan"/>
+                            </group>
+                        </page>
+                    </notebook>
+
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
