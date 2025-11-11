@@ -8,6 +8,22 @@
             <field name="model_rm_id" ref="model_cdn_rekonsiliasi_obat_transfer"/>
         </record>
     </data>
+    
+    <data>
+        <!-- List View -->
+        <record id="view_rekonsiliasi_obat_transfer_list" model="ir.ui.view">
+            <field name="name">cdn.rekonsiliasi.obat.transfer.list</field>
+            <field name="model">cdn.rekonsiliasi.obat.transfer</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="nama_pasien"/>
+                    <field name="no_rm"/>
+                    <field name="tanggal_jam"/>
+                    <field name="create_date"/>
+                </list>
+            </field>
+        </record>
+    </data>
 
     <!-- 2. INHERIT VIEW DARI CDN.ERM.BASE -->
     <data>
@@ -68,5 +84,23 @@
                 </form>
             </field>
         </record>
+    </data>
+    
+    <!-- Action + Menu for Rekonsiliasi Obat Transfer (placed after views so client gets res_model/resId) -->
+    <data>
+        <!-- Action Window -->
+        <record id="action_rekonsiliasi_obat_transfer" model="ir.actions.act_window">
+            <field name="name">Rekonsiliasi Obat Transfer</field>
+            <field name="res_model">cdn.rekonsiliasi.obat.transfer</field>
+            <field name="view_mode">list,form</field>
+            <field name="views" eval="[(ref('view_rekonsiliasi_obat_transfer_list'), 'list'), (ref('view_rekonsiliasi_obat_transfer_form'), 'form')]"/>
+        </record>
+
+        <!-- Add to menu under existing Rekam Medis -> Form Rekam Medis -->
+        <menuitem id="menu_rekonsiliasi_obat_transfer"
+                  name="Rekonsiliasi Obat Transfer"
+                  parent="menu_simrs_rekamedis_forms"
+                  action="action_rekonsiliasi_obat_transfer"
+                  sequence="15"/>
     </data>
 </odoo>

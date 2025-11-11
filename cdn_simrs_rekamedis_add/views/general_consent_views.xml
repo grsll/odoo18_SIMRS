@@ -1,54 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Action Window -->
-    <record id="action_persetujuan_umum" model="ir.actions.act_window">
-        <field name="name">Persetujuan Umum</field>
-        <field name="res_model">cdn.persetujuan.umum</field>
-        <field name="view_mode">list,form</field>
-        <field name="help" type="html">
-            <p class="o_view_nocontent_smiling_face">
-                Buat persetujuan umum baru
-            </p>
-        </field>
-    </record>
-
-    <!-- Menu Structure -->
-    <menuitem id="menu_simrs_rekamedis_root"
-              name="Rekam Medis"
-              sequence="10"/>
-
-    <menuitem id="menu_simrs_rekamedis_forms"
-              name="Form Rekam Medis"
-              parent="menu_simrs_rekamedis_root"
-              sequence="10"/>
-
-    <menuitem id="menu_persetujuan_umum"
-              name="Persetujuan Umum"
-              parent="menu_simrs_rekamedis_forms"
-              action="action_persetujuan_umum"
-              sequence="10"/>
-
     <!-- 1. DAFTARKAN DI CDN.ERM.DAFTAR (WAJIB!) -->
     <data noupdate="1">
-        <record id="rm_persetujuan_umum" model="cdn.erm.daftar">
-            <field name="name">Persetujuan Umum / General Consent</field>
-            <field name="no_rekam_medis">7</field> <!-- sesuaikan nomor -->
-            <field name="model_rm_id" ref="model_cdn_persetujuan_umum"/>
+        <record id="rm_persetujuan_tindakan_medis" model="cdn.erm.daftar">
+            <field name="name">Persetujuan Tindakan Medis</field>
+            <field name="no_rekam_medis">8</field> <!-- sesuaikan nomor -->
+            <field name="model_rm_id" ref="model_cdn_persetujuan_tindakan_medis"/>
         </record>
     </data>
 
     <!-- 2. INHERIT VIEW DARI CDN.ERM.BASE -->
     <data>
-        <record id="view_persetujuan_umum_form" model="ir.ui.view">
-            <field name="name">cdn.persetujuan.umum.form</field>
-            <field name="model">cdn.persetujuan.umum</field>
+        <record id="view_persetujuan_tindakan_medis_form" model="ir.ui.view">
+            <field name="name">cdn.persetujuan.tindakan.medis.form</field>
+            <field name="model">cdn.persetujuan.tindakan.medis</field>
             <field name="inherit_id" ref="cdn_erm_base.view_form_erm_base"/>
             <field name="mode">primary</field>
             <field name="arch" type="xml">
 
                 <!-- Ganti judul form -->
                 <separator name="form_title_rm" position="attributes">
-                    <attribute name="string">PERSETUJUAN UMUM / GENERAL CONSENT</attribute>
+                    <attribute name="string">PERSETUJUAN TINDAKAN MEDIS</attribute>
                 </separator>
 
                 <!-- Tambahkan field di dalam dynamic_field -->
@@ -66,57 +38,150 @@
                                 <field name="umur_penanda_tangan"/>
                             </group>
                             <group>
-                                <field name="alamat_penanda_tangan" widget="textarea" nolabel="1" placeholder="Alamat"/>
+                                <field name="alamat_ktp_penanda_tangan" widget="textarea" nolabel="1" placeholder="Alamat KTP"/>
+                                <field name="alamat_tinggal_penanda_tangan" widget="textarea" nolabel="1" placeholder="Alamat Tinggal"/>
                                 <field name="no_telepon_penanda_tangan"/>
-                            </group>
-                        </group>
-                    </group>
-
-                    <group string="PERSETUJUAN TERHADAP">
-                        <div class="o_form_label">
-                            Dengan ini sesungguhnya menyatakan persetujuan terhadap diri Saya/Istri/Suami-Anak/Ayah/Ibu saya, yaitu :
-                        </div>
-                        <group>
-                            <group>
-                                <field name="nama_pasien"/>
-                                <field name="jenis_kelamin_pasien"/>
-                                <field name="tanggal_lahir_pasien"/>
-                                <field name="umur_pasien"/>
-                            </group>
-                            <group>
-                                <field name="no_telepon_pasien"/>
-                                <field name="no_rm_pasien"/>
                                 <field name="hubungan_dengan_pasien"/>
                             </group>
                         </group>
+
+                    <group string="DATA PASIEN TAMBAHAN">
+                        <group>
+                            <field name="alamat_tinggal_pasien" widget="textarea" nolabel="1" placeholder="Alamat Tinggal Pasien"/>
+                            <field name="no_telepon_pasien"/>
+                        </group>
+                    </group>
+
+                    <group string="STATUS PASIEN">
+                        <field name="status_pasien"/>
+                        <group string="Detail JKN">
+                            <field name="jkn_jenis" invisible="status_pasien != 'jkn'" required="status_pasien == 'jkn'"/>
+                            <field name="jkn_nomor" invisible="status_pasien != 'jkn'" required="status_pasien == 'jkn'"/>
+                        </group>
+                        <field name="sktm_surat_keterangan" invisible="status_pasien != 'sktm'" required="status_pasien == 'sktm'"/>
+                        <field name="asuransi_lain_nama" invisible="status_pasien != 'asuransi_lain'" required="status_pasien == 'asuransi_lain'"/>
                     </group>
 
                     <notebook>
                         <page name="tanda_tangan_page" string="TANDA TANGAN">
-                            <group col="2">
-                                <field name="ttd_petugas_rumah_sakit" widget="image" options="{'preview_image': True}" string="Tanda Tangan Petugas Rumah Sakit"/>
-                                <field name="ttd_penanda_tangan" widget="image" options="{'preview_image': True}" string="Tanda Tangan Penanda Tangan"/>
+                            <group>
+                                <field name="ttd_petugas_rumah_sakit" widget="image" string="Tanda Tangan Petugas Rumah Sakit"/>
+                                <field name="ttd_penanda_tangan" widget="image" string="Tanda Tangan Penanda Tangan"/>
                             </group>
                         </page>
                     </notebook>
+                    </group>
 
                 </xpath>
             </field>
         </record>
 
+        <!-- Fallback Form View (standalone) in case base view is unavailable -->
+        <record id="view_persetujuan_tindakan_medis_form_standalone" model="ir.ui.view">
+            <field name="name">cdn.persetujuan.tindakan.medis.form.standalone</field>
+            <field name="model">cdn.persetujuan.tindakan.medis</field>
+            <field name="priority">16</field>
+            <field name="arch" type="xml">
+                <form string="Persetujuan Tindakan Medis">
+                    <header>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>PERSETUJUAN TINDAKAN MEDIS</h1>
+                        </div>
+                        
+                        <group string="DATA PENANDA TANGAN">
+                            <div class="o_form_label">Saya yang bertandatangan dibawah ini,</div>
+                            <group>
+                                <group>
+                                    <field name="nama_penanda_tangan"/>
+                                    <field name="jenis_kelamin_penanda_tangan"/>
+                                    <field name="tanggal_lahir_penanda_tangan"/>
+                                    <field name="umur_penanda_tangan"/>
+                                </group>
+                                <group>
+                                    <field name="alamat_ktp_penanda_tangan" widget="textarea" nolabel="1" placeholder="Alamat KTP"/>
+                                    <field name="alamat_tinggal_penanda_tangan" widget="textarea" nolabel="1" placeholder="Alamat Tinggal"/>
+                                    <field name="no_telepon_penanda_tangan"/>
+                                    <field name="hubungan_dengan_pasien"/>
+                                </group>
+                            </group>
+                        </group>
+
+                        <group string="DATA PASIEN TAMBAHAN">
+                            <group>
+                                <field name="alamat_tinggal_pasien" widget="textarea" nolabel="1" placeholder="Alamat Tinggal Pasien"/>
+                                <field name="no_telepon_pasien"/>
+                            </group>
+                        </group>
+
+                        <group string="STATUS PASIEN">
+                            <field name="status_pasien"/>
+                            <group string="Detail JKN">
+                                <field name="jkn_jenis" invisible="status_pasien != 'jkn'" required="status_pasien == 'jkn'"/>
+                                <field name="jkn_nomor" invisible="status_pasien != 'jkn'" required="status_pasien == 'jkn'"/>
+                            </group>
+                            <field name="sktm_surat_keterangan" invisible="status_pasien != 'sktm'" required="status_pasien == 'sktm'"/>
+                            <field name="asuransi_lain_nama" invisible="status_pasien != 'asuransi_lain'" required="status_pasien == 'asuransi_lain'"/>
+                        </group>
+
+                        <group string="TANDA TANGAN">
+                            <group>
+                                <field name="ttd_petugas_rumah_sakit" widget="image" string="Tanda Tangan Petugas Rumah Sakit"/>
+                                <field name="ttd_penanda_tangan" widget="image" string="Tanda Tangan Penanda Tangan"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
         <!-- List View -->
-        <record id="view_persetujuan_umum_list" model="ir.ui.view">
-            <field name="name">cdn.persetujuan.umum.list</field>
-            <field name="model">cdn.persetujuan.umum</field>
+        <record id="view_persetujuan_tindakan_medis_list" model="ir.ui.view">
+            <field name="name">cdn.persetujuan.tindakan.medis.list</field>
+            <field name="model">cdn.persetujuan.tindakan.medis</field>
             <field name="arch" type="xml">
                 <list>
                     <field name="nama_penanda_tangan"/>
-                    <field name="nama_pasien"/>
+                    <field name="rm_base_id"/>
                     <field name="hubungan_dengan_pasien"/>
+                    <field name="status_pasien"/>
                     <field name="create_date"/>
                 </list>
             </field>
         </record>
 
     </data>
+
+    <!-- Action Window (moved after views) -->
+    <record id="action_persetujuan_tindakan_medis" model="ir.actions.act_window">
+        <field name="name">Persetujuan Tindakan Medis</field>
+        <field name="res_model">cdn.persetujuan.tindakan.medis</field>
+        <field name="view_mode">list,form</field>
+        <!-- explicit views to ensure client receives resModel/resId -->
+        <field name="views" eval="[(ref('view_persetujuan_tindakan_medis_list'), 'list'), (ref('view_persetujuan_tindakan_medis_form'), 'form')]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Buat persetujuan tindakan medis baru
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Structure (moved after action) -->
+    <menuitem id="menu_simrs_rekamedis_root"
+              name="Rekam Medis"
+              sequence="10"/>
+
+    <menuitem id="menu_simrs_rekamedis_forms"
+              name="Form Rekam Medis"
+              parent="menu_simrs_rekamedis_root"
+              sequence="10"/>
+
+    <menuitem id="menu_persetujuan_tindakan_medis"
+              name="Persetujuan Tindakan Medis"
+              parent="menu_simrs_rekamedis_forms"
+              action="action_persetujuan_tindakan_medis"
+              sequence="20"/>
+
 </odoo>

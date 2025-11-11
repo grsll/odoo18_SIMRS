@@ -1,10 +1,11 @@
-# cdn_simrs_rekamedis_add/models/persetujuan_umum.py
+# cdn_simrs_rekamedis_add/models/persetujuan_tindakan_medis.py
 
 from odoo import _, api, fields, models
+from odoo.exceptions import ValidationError
 
-class PersetujuanUmum(models.Model):
-    _name = 'cdn.persetujuan.umum'
-    _description = 'Persetujuan Umum / General Consent'
+class PersetujuanTindakanMedis(models.Model):
+    _name = 'cdn.persetujuan.tindakan.medis'
+    _description = 'Persetujuan Tindakan Medis'
     _inherits = {
         'cdn.erm.base': 'rm_base_id',
     }
@@ -28,20 +29,10 @@ class PersetujuanUmum(models.Model):
         ('P', 'Perempuan')
     ], string='L/P', required=True)
     tanggal_lahir_penanda_tangan = fields.Date(string='Tanggal Lahir')
-    umur_penanda_tangan = fields.Integer(string='Umur')
-    alamat_penanda_tangan = fields.Text(string='Alamat')
+    umur_penanda_tangan = fields.Integer(string='Umur', compute='_compute_umur_penanda_tangan', store=True)
+    alamat_ktp_penanda_tangan = fields.Text(string='Alamat sesuai KTP')
+    alamat_tinggal_penanda_tangan = fields.Text(string='Alamat Tinggal')
     no_telepon_penanda_tangan = fields.Char(string='No. Telepon')
-
-    # === DATA PASIEN ===
-    nama_pasien = fields.Char(string='Nama Pasien', required=True)
-    jenis_kelamin_pasien = fields.Selection([
-        ('L', 'Laki-laki'),
-        ('P', 'Perempuan')
-    ], string='L/P Pasien', required=True)
-    tanggal_lahir_pasien = fields.Date(string='Tanggal Lahir Pasien')
-    umur_pasien = fields.Integer(string='Umur Pasien')
-    no_telepon_pasien = fields.Char(string='No. Telepon Pasien')
-    no_rm_pasien = fields.Char(string='No. RM Pasien')
 
     # Hubungan dengan pasien
     hubungan_dengan_pasien = fields.Selection([
@@ -53,6 +44,31 @@ class PersetujuanUmum(models.Model):
         ('ibu', 'Ibu'),
         ('lainnya', 'Lainnya')
     ], string='Hubungan dengan Pasien', required=True)
+
+    # === DATA PASIEN TAMBAHAN ===
+    alamat_tinggal_pasien = fields.Text(string='Alamat Tinggal Pasien')
+    no_telepon_pasien = fields.Char(string='No. Telepon Pasien')
+
+    # === STATUS PASIEN ===
+    status_pasien = fields.Selection([
+        ('umum', 'Pasien Umum'),
+        ('jkn', 'Pasien JKN'),
+        ('sktm', 'Pasien SKTM'),
+        ('asuransi_lain', 'Pasien Asuransi Lain')
+    ], string='Status Pasien', required=True)
+
+    # Detail JKN
+    jkn_jenis = fields.Selection([
+        ('askes_eks', 'Askes Eks'),
+        ('jamsostek_tc', 'Jamsostek/TC'),
+        ('jamkesmas_pbi', 'Jamkesmas/PBI'),
+        ('tni_polri', 'TNI/POLRI'),
+        ('bpjs_mandiri', 'BPJS Mandiri'),
+    ], string='Jenis JKN')
+    jkn_nomor = fields.Char(string='Nomor JKN')
+
+    sktm_surat_keterangan = fields.Text(string='Surat Keterangan Tidak Mampu')
+    asuransi_lain_nama = fields.Char(string='Nama Asuransi Lain')
 
     # === TANDA TANGAN ===
     ttd_petugas_rumah_sakit = fields.Binary(string='Tanda Tangan Petugas Rumah Sakit')
@@ -68,7 +84,40 @@ class PersetujuanUmum(models.Model):
     # Computed fields
     display_name = fields.Char(compute='_compute_display_name', store=True)
 
-    @api.depends('nama_penanda_tangan', 'nama_pasien')
+    @api.depends('tanggal_lahir_penanda_tangan')
+    def _compute_umur_penanda_tangan(self):
+        for rec in self:
+            if rec.tanggal_lahir_penanda_tangan:
+                from datetime import date
+                today = date.today()
+                birth_date = rec.tanggal_lahir_penanda_tangan
+                age = today.year - birth_date.year - ((today.month, today.day) < (birth_date.month, birth_date.day))
+                rec.umur_penanda_tangan = age
+            else:
+                rec.umur_penanda_tangan = 0
+
+    @api.depends('nama_penanda_tangan', 'rm_base_id') # Ganti 'rm_base_id.nama_pasien' menjadi 'rm_base_id' atau field yang benar
     def _compute_display_name(self):
         for rec in self:
-            rec.display_name = f"{rec.nama_penanda_tangan or ''} - {rec.nama_pasien or ''}"
+            # Ganti 'rec.rm_base_id.nama_pasien' dengan field yang benar dari cdn.erm.base
+            # Contoh sementara: gunakan display_name dari base, atau nama_pasien jika memang ada
+            # Misalnya jika field nama pasien di cdn.erm.base bernama 'nama', maka:
+            # rec.display_name = f"{rec.nama_penanda_tangan or ''} - {rec.rm_base_id.nama or ''}"
+            # Jika hanya ingin nama penanda tangan:
+            rec.display_name = f"{rec.nama_penanda_tangan or ''} - {rec.rm_base_id.display_name or ''}"
+
+    # Validasi: Pastikan hanya satu dari status pasien yang dipilih
+    @api.constrains('status_pasien', 'jkn_jenis', 'jkn_nomor', 'sktm_surat_keterangan', 'asuransi_lain_nama')
+    def _check_status_pasien_consistency(self):
+        for record in self:
+            if record.status_pasien == 'jkn':
+                if not record.jkn_jenis:
+                    raise ValidationError(_("Jika status pasien adalah JKN, pilih jenis JKN."))
+                if not record.jkn_nomor:
+                    raise ValidationError(_("Nomor JKN wajib diisi jika status pasien adalah JKN."))
+            elif record.status_pasien == 'sktm':
+                if not record.sktm_surat_keterangan:
+                    raise ValidationError(_("Surat Keterangan Tidak Mampu wajib diisi jika status pasien adalah SKTM."))
+            elif record.status_pasien == 'asuransi_lain':
+                if not record.asuransi_lain_nama:
+                    raise ValidationError(_("Nama asuransi lain wajib diisi jika status pasien adalah Asuransi Lain."))

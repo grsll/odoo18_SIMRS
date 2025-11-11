@@ -5,21 +5,19 @@ from odoo import _, api, fields, models
 class RekonsiliasiObatTransfer(models.Model):
     _name = 'cdn.rekonsiliasi.obat.transfer'
     _description = 'Formulir Rekonsiliasi Obat Saat Transfer'
-    _inherits = {
-        'cdn.erm.base': 'rm_base_id',
-    }
+    _inherit = ['mail.thread', 'mail.activity.mixin', 'cdn.erm.mixin']
     _inherit = [
         'mail.thread',
         'mail.activity.mixin',
         'cdn.erm.mixin'
     ]
 
-    rm_base_id = fields.Many2one(
-        comodel_name='cdn.erm.base',
-        string='RM',
-        required=True,
-        ondelete='cascade'
-    )
+    # rm_base_id = fields.Many2one(
+    #     comodel_name='cdn.erm.base',
+    #     string='RM',
+    #     required=True,
+    #     ondelete='cascade'
+    # )
 
     state = fields.Selection([
         ('draft', 'Draft'),

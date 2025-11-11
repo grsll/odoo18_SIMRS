@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="rm_tess" model="cdn.erm.daftar">
+            <field name="name">Tess RM</field>
+            <field name="no_rekam_medis">1</field>
+            <field name="model_rm_id" ref="model_cdn_tess_rm"/>
+        </record>
+    </data>
+    <!-- Form View -->
+    <record id="view_pasien_dpjp_form" model="ir.ui.view">
+        <field name="name">pasien.dpjp.form</field>
+        <field name="model">pasien.dpjp</field>
+        <field name="arch" type="xml">
+            <form string="Formulir Keinginan Pasien Memilih DPJP">
+                <header>
+                    <button name="action_confirm" string="Konfirmasi" type="object" modifiers='{"states": ["draft"]}'/>
+                    <button name="action_done" string="Selesai" type="object" modifiers='{"states": ["confirmed"]}'/>
+                    <button name="action_draft" string="Batal" type="object" modifiers='{"states": ["confirmed", "done"]}'/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Identitas Pasien">
+                            <field name="name"/>
+                            <field name="tanggal_lahir"/>
+                            <field name="bukti_diri"/>
+                            <field name="alamat"/>
+                            <field name="partner_id"/>
+                        </group>
+                        <group string="Penanggung Jawab">
+                            <field name="penanggung_jawab_nama"/>
+                            <field name="penanggung_jawab_hubungan"/>
+                            <field name="penanggung_jawab_umur"/>
+                            <field name="penanggung_jawab_tanggal_lahir"/>
+                            <field name="penanggung_jawab_no_rm"/>
+                        </group>
+                    </group>
+                    <group string="Pernyataan">
+                        <field name="pernyataan_1"/>
+                        <field name="pernyataan_2"/>
+                        <field name="dokter_dipilih_id"/>
+                    </group>
+                    <group string="Tanda Tangan">
+                        <field name="tanda_tangan_petugas" widget="image"/>
+                        <field name="tanda_tangan_pasien" widget="image"/>
+                        <field name="tanggal_penyataan"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!-- Tree View -->
+    <record id="view_pasien_dpjp_tree" model="ir.ui.view">
+        <field name="name">pasien.dpjp.tree</field>
+        <field name="model">pasien.dpjp</field>
+        <field name="arch" type="xml">
+            <list string="Daftar Permintaan DPJP">
+                <field name="name"/>
+                <field name="tanggal_lahir"/>
+                <field name="penanggung_jawab_nama"/>
+                <field name="dokter_dipilih_id"/>
+                <field name="state"/>
+                <field name="create_date"/>
+            </list>
+        </field>
+    </record>
+    <!-- Action -->
+    <record id="action_pasien_dpjp" model="ir.actions.act_window">
+        <field name="name">Permintaan DPJP Pasien</field>
+        <field name="res_model">pasien.dpjp</field>
+        <field name="view_mode">tree,form</field>
+        <field name="views" eval="[(ref('view_pasien_dpjp_tree'), 'tree'), (ref('view_pasien_dpjp_form'), 'form')]"/>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+    <!-- Menu Item -->
+    <menuitem id="menu_pasien_dpjp_root" name="Pasien DPJP" sequence="10"/>
+    <menuitem id="menu_pasien_dpjp_action" name="Permintaan DPJP" parent="menu_pasien_dpjp_root"
+              action="action_pasien_dpjp" sequence="10"/>
+</odoo>
