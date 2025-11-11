@@ -16,3 +16,7 @@ access_model_cdn_rekonsiliasi_obat_transfer_technical,Access Model CDN Rekonsili
 access_model_cdn_dpjp_pemilihan_odoo_users,Access Model CDN cdn.DPJP Pemilihan For Odoo Users,model_cdn_dpjp_pemilihan,base.group_user,1,0,1,0
 access_model_cdn_dpjp_pemilihan_users,Access Model CDN cdn.DPJP Pemilihan For Users,model_cdn_dpjp_pemilihan,cdn_erm_base.group_users_erm,1,1,1,0
 access_model_cdn_dpjp_pemilihan_technical,Access Model CDN cdn.DPJP Pemilihan For Technical,model_cdn_dpjp_pemilihan,cdn_erm_base.group_technical_erm,1,1,1,1
+
+access_model_cdn_rekonsiliasi_obat_discharge_odoo_users,Access Model CDN cdn.Rekonsiliasi Obat Discharge For Odoo Users,model_cdn_rekonsiliasi_obat_discharge,base.group_user,1,0,1,0
+access_model_cdn_rekonsiliasi_obat_discharge_users,Access Model CDN cdn.Rekonsiliasi Obat Discharge For Users,model_cdn_rekonsiliasi_obat_discharge,cdn_erm_base.group_users_erm,1,1,1,0
+access_model_cdn_rekonsiliasi_obat_discharge_technical,Access Model CDN cdn.Rekonsiliasi Obat Discharge For Technical,model_cdn_rekonsiliasi_obat_discharge,cdn_erm_base.group_technical_erm,1,1,1,1

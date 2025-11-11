@@ -40,6 +40,7 @@
         'views/general_consent_views.xml',
         'views/rekonsiliasi_obat_transfer_views.xml',
         'views/dpjp_pemilihan_views.xml',
+        'views/rekonsiliasi_obat_discharge_views.xml',
 
 
     ],

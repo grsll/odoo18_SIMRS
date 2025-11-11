@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. DAFTAR RM -->
+    <data noupdate="1">
+        <record id="rm_rekonsiliasi_obat_discharge" model="cdn.erm.daftar">
+            <field name="name">Rekonsiliasi Obat Saat Discharge</field>
+            <field name="no_rekam_medis">9</field>
+            <field name="model_rm_id" ref="model_cdn_rekonsiliasi_obat_discharge"/>
+        </record>
+    </data>
+
+    <data>
+        <!-- 2. LIST VIEW -->
+        <record id="view_rekonsiliasi_obat_discharge_list" model="ir.ui.view">
+            <field name="name">cdn.rekonsiliasi.obat.discharge.list</field>
+            <field name="model">cdn.rekonsiliasi.obat.discharge</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="no_rm"/>
+                    <field name="tanggal_jam"/>
+                    <field name="state"/>
+                    <field name="create_date"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- 3. FORM VIEW (standalone, not inherited) -->
+        <record id="view_rekonsiliasi_obat_discharge_form" model="ir.ui.view">
+            <field name="name">cdn.rekonsiliasi.obat.discharge.form</field>
+            <field name="model">cdn.rekonsiliasi.obat.discharge</field>
+            <field name="arch" type="xml">
+                <form string="FORMULIR REKONSILIASI OBAT SAAT DISCHARGE">
+                    <header>
+                        <button name="action_draft" string="Set Draft" type="object" class="oe_highlight"
+                                modifiers='{"invisible": [["state", "=", "draft"]]}'/>
+                        <button name="action_done" string="Set Selesai" type="object" class="oe_highlight"
+                                modifiers='{"invisible": [["state", "!=", "draft"]]}'/>
+                        <button name="action_cancel" string="Batal" type="object" class="btn-secondary"
+                                modifiers='{"invisible": [["state", "=", "cancelled"]]}'/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,done,cancelled"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="tanggal_lahir"/>
+                                <field name="no_rm"/>
+                            </group>
+                            <group>
+                                <field name="tanggal_jam"/>
+                                <field name="apoteker_nama"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Daftar Obat">
+                                <field name="line_ids">
+                                    <list editable="bottom">
+                                        <field name="sequence" widget="handle"/>
+                                        <field name="nama_obat"/>
+                                        <field name="dosis"/>
+                                        <field name="frekuensi"/>
+                                        <field name="cara_pemberian"/>
+                                        <field name="tindak_lanjut"/>
+                                        <field name="perubahan_aturan_pakai"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+    </data>
+
+    <!-- 4. ACTION + MENU -->
+    <data>
+        <record id="action_rekonsiliasi_obat_discharge" model="ir.actions.act_window">
+            <field name="name">Rekonsiliasi Obat Discharge</field>
+            <field name="res_model">cdn.rekonsiliasi.obat.discharge</field>
+            <field name="view_mode">list,form</field>
+            <field name="views" eval="[(ref('view_rekonsiliasi_obat_discharge_list'), 'list'), (ref('view_rekonsiliasi_obat_discharge_form'), 'form')]"/>
+        </record>
+
+        <menuitem id="menu_rekonsiliasi_obat_discharge"
+                  name="Rekonsiliasi Obat Discharge"
+                  parent="menu_simrs_rekamedis_forms"
+                  action="action_rekonsiliasi_obat_discharge"
+                  sequence="16"/>
+    </data>
+</odoo>
