@@ -39,7 +39,8 @@
         'views/tess_rm.xml',
         'views/general_consent_views.xml',
         'views/rekonsiliasi_obat_transfer_views.xml',
-        'views/pasien_dpjp_view.xml',
+        'views/dpjp_pemilihan_views.xml',
+
 
     ],
     # only loaded in demonstration mode
